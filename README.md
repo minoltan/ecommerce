@@ -47,33 +47,33 @@ The `cdk.json` file tells the CDK Toolkit how to execute your app.
 
 
  ## Steps for Data Modeling
- * 1. - Understand your application
- * 2. - ER design
- * 3. - Write out all of your access patterns (API-centric approach | chart -> Entity, Access Pattern, Index, Parameters, Notes)
- * 4. - Model your primary key structure (entity chart -> simple or composite primary key -> Design for Uniqueness (USER#mobileNumber as a PK) -> Design for Access Patterns (use prefixes like STATUS#true# in a Sort Key))
- * 5. - Satisfy additional access patterns with secondary indexes and streams
+ 1. Understand your application
+ 2. ER design
+ 3. Write out all of your access patterns (API-centric approach | chart -> Entity, Access Pattern, Index, Parameters, Notes)
+ 4. Model your primary key structure (entity chart -> simple or composite primary key -> Design for Uniqueness (USER#mobileNumber as a PK) -> Design for Access Patterns (use prefixes like STATUS#true# in a Sort Key))
+ 5. Satisfy additional access patterns with secondary indexes and streams
  ----- BONUS -----
- * 6. - Strong or Eventual consistency
- * 7. - TTL needed ?
- * 8. - Decide transactional reads/writes
- * 9. Single table or multi (future flexibility , graphQL)
+ 6. Strong or Eventual consistency
+ 7. TTL needed ?
+ 8. Decide transactional reads/writes
+ 9. Single table or multi (future flexibility , graphQL)
 
  ## Dynamo principles
- * 1. Consider what your client will know at read time (CreatedAt timestamp into their PK)
- * 2. Use primary key prefixes to distinguish between entity types (PK : CUSTOMER#<CustomerId>, SK: METADATA#<CustomerId>)
+ 1. Consider what your client will know at read time (CreatedAt timestamp into their PK)
+ 2. Use primary key prefixes to distinguish between entity types (PK : CUSTOMER#<CustomerId>, SK: METADATA#<CustomerId>)
 
  ## Dynamo Limits
- * 1. - A single DynamoDB item is limited to 400KB of data
- * 2. - Query and Scan will read a maximum of 1MB of data | Do pagination
- * 3. - A single partition can have a maximum of 3000 RCU or 1000 WCU per second | Do sharding
- * 4. - LSI, a single item collection cannot be larger than 10GB | partition size limit is not a problem for GSI
+ 1. - A single DynamoDB item is limited to 400KB of data
+ 2. - Query and Scan will read a maximum of 1MB of data | Do pagination
+ 3. - A single partition can have a maximum of 3000 RCU or 1000 WCU per second | Do sharding
+ 4. - LSI, a single item collection cannot be larger than 10GB | partition size limit is not a problem for GSI
 
  ## Dynamo Features & Use cases
- * 1. - ScanIndexForward | Get most recent items
- * 2. - ConsistentRead | Get available (accurate) products list
- * 3. - ReturnValues | get incremented counter (ALL_OLD, UPDATED_OLD, ALL_NEW, UPDATED_NEW)
- * 4. - ReturnConsumedCapacity | Additional data like RCU, WCU (help for test & cost)
- * 5. - ReturnItemCollectionMetrics | on all write-based API calls. on response, check the size of the altered item collection.
+ 1. ScanIndexForward | Get most recent items
+ 2. ConsistentRead | Get available (accurate) products list
+ 3. ReturnValues | get incremented counter (ALL_OLD, UPDATED_OLD, ALL_NEW, UPDATED_NEW)
+ 4. ReturnConsumedCapacity | Additional data like RCU, WCU (help for test & cost)
+ 5. ReturnItemCollectionMetrics | on all write-based API calls. on response, check the size of the altered item collection.
 
  ## Dynamo Expressions
 1. Key Condition Expressions
@@ -174,9 +174,9 @@ example
 
 5. Reference counts - Use a transaction to maintain a count of related items on a parent item | Deals example; GitHub example
 
-## -----------------------------------------------------------------------------------------------------------------------
+## --------------------------------------------------------------------------------------------------
 
-## ---------------------------------------------------- USE CASES --------------------------------------------------------
+## ----------------------------------------- USE CASES ----------------------------------------------
 
 ### Building an e-commerce application
 
@@ -210,9 +210,9 @@ example
 
 
 
-## -----------------------------------------------------------------------------------------------------------------------
+## ----------------------------------------------------------------------------------------------------
 
-## ---------------------------------------- ARCHITECTURE & INFRASTRUCTURE ------------------------------------------------
+## ---------------------------------------- ARCHITECTURE & INFRASTRUCTURE -----------------------------
 
 
 ### IAM - User Groups, Roles, Policies
