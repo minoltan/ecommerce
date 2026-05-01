@@ -1,16 +1,22 @@
 import * as cdk from 'aws-cdk-lib';
 import { Construct } from 'constructs';
-// import * as sqs from 'aws-cdk-lib/aws-sqs';
+import { EcommerceDatabase } from './database';
+import { EcommerceMicroservices } from './microservice';
+import { EcommerceWebSocket } from './websocket';
 
 export class EcommerceStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
-    // The code that defines your stack goes here
+    const database = new EcommerceDatabase(this, 'Database');
 
-    // example resource
-    // const queue = new sqs.Queue(this, 'EcommerceQueue', {
-    //   visibilityTimeout: cdk.Duration.seconds(300)
-    // });
+    const microservices = new EcommerceMicroservices(this, 'Microservices', {
+      chatTable: database.chatTable
+    });
+
+    const webSocketApi = new EcommerceWebSocket(this, 'WebSocketApi', {
+      webSocketHandler: microservices.chatMicroservice
+    });
+
   }
 }
