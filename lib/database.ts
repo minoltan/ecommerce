@@ -16,7 +16,7 @@ export class EcommerceDatabase extends Construct {
     // Chat DynamoDb Table Creation
     // chat : PK: id , SK: timestamp -- message - sender - timestamp
     private createChatTable() : ITable {
-      const productTable = new Table(this, 'chat', {
+      const chatTable = new Table(this, 'chat', {
         partitionKey: {
           name: 'PK',
           type: AttributeType.STRING
@@ -29,7 +29,7 @@ export class EcommerceDatabase extends Construct {
         removalPolicy: RemovalPolicy.DESTROY,
         billingMode: BillingMode.PAY_PER_REQUEST
       });
-      return productTable;
+      return chatTable;
     }
 
   

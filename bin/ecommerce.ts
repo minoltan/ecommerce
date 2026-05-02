@@ -12,7 +12,7 @@ new EcommerceStack(app, 'EcommerceStack', {
    * and Region that are implied by the current CLI configuration. */
   // env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_DEFAULT_REGION },
  
-  env: { account: '050752610240', region: 'ap-southeast-1' },
+  env: { account: '930877725354', region: 'ap-southeast-1' },
 
   /* For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html */
 });

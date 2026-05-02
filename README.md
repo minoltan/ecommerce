@@ -202,17 +202,38 @@ example
 - cannot sign up for two accounts with the same email address
 
 
-* ER Diaram
-[Link] (https://app.diagrams.net/?src=about#G1pv_IfcVrDVkfP3qEMpDh1MFzmAcBvFH_#%7B%22pageId%22%3A%22pKeARA3KXxpbwT3B1IxN%22%7D)
-
-* Data Modelling
-[Link] (https://docs.google.com/spreadsheets/d/1yykHnV0g9YQegBfBtbuAcrJB_sh_f_Sf8HSKpmLGAmA/edit?gid=746667374#gid=746667374)
-
-
-
 ## ----------------------------------------------------------------------------------------------------
 
 ## ---------------------------------------- ARCHITECTURE & INFRASTRUCTURE -----------------------------
 
 
 ### IAM - User Groups, Roles, Policies
+
+- Create Group Admin,  | Add users manually in the relavant groups
+- Manually enable MFA for each user as the security practice
+- Policy types = I AM based policies, Resource based policies, Permission boundaries, SCP, Session policies
+- Enable permission boundry for each based on the usecase (Eg: mino admin full access but cannot create user)
+
+* Requirements & Solutions
+
+- A selected group of users only should be allowed to change their passwords | create a group for the users and apply a permissions policy that grants the iam:ChangePassword API Permission
+- An Amazon EC2 instance must be delegated with permissions to an Amazon DynamoDB table | create a role, assign a permissions policy to the role that grants access to the DynamoDB
+- A company has created their first AWS account. They need to assign permissions to users based on job function. | use the AWS managed policies. And those can be aligned with specific common job functions.
+- A solutions architect needs to restrict access to an AWS service based on the source IP address of the requester | create an IAM permissions policy and use the condition element to control access based on source IP address
+- A developer needs to make programmatic API calls from the AWS CLI. | instruct the developer to create a set of access keys and use those for any programmatic access.
+- A group of users require full access to all Amazon EC2 API actions. | create a permissions policy that uses a wildcard for the action element relating to EC2. And that would look like the (ec2:*)
+
+### EC2
+
+- Network Interfaces (Elastic Network Interface, Elastic Network Adapter, Elastic Fabric Adapter)
+- Family (General purpose, Compute optimized, Memory optimized, Storage optimized, GPU instances)
+- Storage - EBS, Instance store
+- EBS Volume Types (gp3, gp2, io1, io2 - SSD | & | st1, sc1 - HDD)
+
+## ----------------------------------------------------------------------------------------------------
+
+* ER Diaram
+[Link](https://app.diagrams.net/?src=about#G1pv_IfcVrDVkfP3qEMpDh1MFzmAcBvFH_#%7B%22pageId%22%3A%22pKeARA3KXxpbwT3B1IxN%22%7D)
+
+* Data Modelling
+[Link](https://docs.google.com/spreadsheets/d/1yykHnV0g9YQegBfBtbuAcrJB_sh_f_Sf8HSKpmLGAmA/edit?gid=746667374#gid=746667374)
